@@ -1,0 +1,32 @@
+# Local credentials and provider configuration
+.env
+.env.*
+!.env.example
+credentials/
+*.dpapi
+ai-settings.json
+
+# User data is stored in LOCALAPPDATA, never in this repository
+state.json
+life.json
+live.json
+moves.json
+tasks.json
+memory.json
+play.json
+*.actions.json
+会议收件箱/
+会议纪要/
+腾讯会议CLI/
+升级备份-*/
+
+# Dependencies, local artifacts and operating-system files
+node_modules/
+*.log
+*.tmp
+*.bak
+*.lnk
+*.zip
+Thumbs.db
+desktop.ini
+.DS_Store

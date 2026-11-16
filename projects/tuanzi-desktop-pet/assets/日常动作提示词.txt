@@ -1,0 +1,17 @@
+生成方式：内置 image_gen 工具，imagegen 技能。
+参考图：assets/tuanzi.png（本项目原有团子形象）。
+输出：assets/tuanzi-life-v3.png，1536×1024，RGBA；运行时按 3 列 2 行裁取六种姿态。
+日期：2026-11-12。
+
+最终提示词：
+Use case: illustration-story. Asset type: transparent sprite sheet for a Windows desktop kitten companion.
+Input image 1 is a CHARACTER DESIGN REFERENCE, not a background. Preserve this same original kitten's identity: cream white fluffy anime kitten, oversized round head, warm brown golden eyes, pink inner ears, small pink nose, sage green triangular bandana, one gold round bell, soft warm brown outlines and delicate watercolor texture.
+Create ONE carefully registered sprite sheet with exactly six cells, 3 columns by 2 rows, landscape canvas 1536x1024. Each equal 512x512 cell contains the same full-body kitten centered with a consistent scale. Leave generous transparent padding on all sides, no part crosses cell boundaries. All standing poses align paws to the same baseline about 90% down the cell.
+Cell order left to right, top to bottom:
+1. Sitting idle, front 3/4 view, both eyes open, friendly tiny smile, tail visible.
+2. Happy after a head pat, seated, eyes gently closed in smiling arcs, ears relaxed, one paw raised, a small coral heart floating above the kitten entirely inside its cell.
+3. Eating a little golden fish biscuit held in both front paws, seated, eyes joyfully closed, tiny happy mouth. No extra food beyond the one fish.
+4. Drinking from a small sage green water bowl on the ground, leaning down, tongue visible, ears upright.
+5. Sleeping curled into a soft round loaf with tail wrapped around body, eyes closed, bandana and bell visible, small pale crescent sleep mark above the kitten.
+6. Walking toward the right, clear side three-quarter profile, four short legs in a walking stride, tail raised, same face and green bandana.
+True transparent background everywhere between and around figures. No background color, no floor, no shadows extending between cells, no grid lines, no labels, no text, no watermark. These are original sprites for our app; do not use VPet or any third-party characters. Crisp detailed illustration that still reads when each cell is displayed at 160x160 pixels.

@@ -1,0 +1,190 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="团子 · 桌角事务所" Width="1120" Height="790" MinWidth="900" MinHeight="650"
+        WindowStartupLocation="CenterScreen" Background="#F5F6F0" FontFamily="Microsoft YaHei UI"
+        Foreground="#233D34" FontSize="13" UseLayoutRounding="True" TextOptions.TextFormattingMode="Display">
+  <Window.Resources><ResourceDictionary><ResourceDictionary.MergedDictionaries><ResourceDictionary Source="Theme.xaml"/></ResourceDictionary.MergedDictionaries></ResourceDictionary></Window.Resources>
+  <Grid>
+    <Grid.ColumnDefinitions><ColumnDefinition Width="216"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+    <Border Background="#173E32">
+      <Grid Margin="18,20,18,16">
+        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+        <StackPanel Orientation="Horizontal" Margin="3,3,0,12">
+          <Border Width="45" Height="45" Background="#EFF2DF" CornerRadius="15" Margin="0,0,11,0"><Image x:Name="SideCat" Width="39" Height="39" Stretch="Uniform"/></Border>
+          <StackPanel VerticalAlignment="Center"><TextBlock Text="团子" Foreground="#FBF9EB" FontSize="25" FontWeight="SemiBold"/><TextBlock Text="你的桌角小伙伴" Foreground="#A9C0B0" FontSize="11" Margin="0,1,0,0"/></StackPanel>
+        </StackPanel>
+        <ScrollViewer x:Name="NavScroller" Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+          <StackPanel>
+            <TextBlock Text="陪在身边" Foreground="#8CA897" FontSize="10" Margin="13,0,0,8"/>
+            <Button x:Name="NavLife" Style="{StaticResource Nav}"><StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource NavIcon}" Text="&#xE80F;"/><TextBlock Text="团子的日常"/></StackPanel></Button>
+            <Button x:Name="NavChat" Style="{StaticResource Nav}"><StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource NavIcon}" Text="&#xE8BD;"/><TextBlock Text="聊聊天"/></StackPanel></Button>
+            <TextBlock Text="替你分担" Foreground="#8CA897" FontSize="10" Margin="13,12,0,8"/>
+            <Button x:Name="NavMeeting" Style="{StaticResource Nav}"><StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource NavIcon}" Text="&#xE9D5;"/><TextBlock Text="会议待办"/></StackPanel></Button>
+            <Button x:Name="NavMinutes" Style="{StaticResource Nav}"><StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource NavIcon}" Text="&#xE8A5;"/><TextBlock Text="会后纪要"/></StackPanel></Button>
+            <Button x:Name="NavFiles" Style="{StaticResource Nav}"><StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource NavIcon}" Text="&#xE8B7;"/><TextBlock Text="整理文件"/></StackPanel></Button>
+            <Button x:Name="NavReply" Style="{StaticResource Nav}"><StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource NavIcon}" Text="&#xE8F2;"/><TextBlock Text="回复草稿"/></StackPanel></Button>
+            <Button x:Name="NavVoice" Style="{StaticResource Nav}"><StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource NavIcon}" Text="&#xE767;"/><TextBlock Text="来信播报"/></StackPanel></Button>
+          </StackPanel>
+        </ScrollViewer>
+        <StackPanel Grid.Row="2" Margin="0,10,0,0">
+          <Border Background="#254D3D" CornerRadius="14" Padding="11" Margin="0,0,0,8"><StackPanel>
+            <TextBlock x:Name="Bond" Foreground="#F5EED5" FontWeight="SemiBold" FontSize="13"/>
+            <TextBlock x:Name="Fish" Foreground="#BFD3BE" FontSize="11" Margin="0,5,0,7"/>
+            <ProgressBar x:Name="BondProgress" Style="{StaticResource Meter}" Height="4" Background="#365D49" Foreground="#C9DDA0" Margin="0,0,0,10"/>
+            <Button x:Name="Feed" Content="投喂一条小鱼干" Background="#E6EDCE" BorderBrush="#E6EDCE" Foreground="#34543B" Margin="0" Padding="8,6" MinHeight="31" FontSize="12"/>
+          </StackPanel></Border>
+          <Button x:Name="NavSettings" Style="{StaticResource Nav}"><StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource NavIcon}" Text="&#xE713;"/><TextBlock Text="AI 与连接"/></StackPanel></Button>
+          <Button x:Name="Hide" Style="{StaticResource Nav}" FontSize="12" Foreground="#A6BDAC" Margin="0" Padding="13,7" MinHeight="32"><StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource NavIcon}" Text="&#xE8AB;" FontSize="14"/><TextBlock Text="收起，回到桌角"/></StackPanel></Button>
+        </StackPanel>
+      </Grid>
+    </Border>
+    <Grid Grid.Column="1" Margin="30,18,30,18">
+      <Grid.RowDefinitions><RowDefinition Height="43"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+      <DockPanel LastChildFill="True">
+        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Top">
+          <TextBlock x:Name="BusyLabel" Text="团子正在处理…" Foreground="#78906B" FontSize="11" VerticalAlignment="Center" Margin="0,0,12,0" Visibility="Collapsed"/>
+          <Border Background="#E8EFDE" CornerRadius="12" Padding="10,6"><StackPanel Orientation="Horizontal">
+            <Ellipse Width="6" Height="6" Margin="0,0,7,0"><Ellipse.Style><Style TargetType="Ellipse"><Setter Property="Fill" Value="#6D9861"/><Style.Triggers><DataTrigger Binding="{Binding Text,ElementName=Mode}" Value="离线体验"><Setter Property="Fill" Value="#9BA895"/></DataTrigger></Style.Triggers></Style></Ellipse.Style></Ellipse>
+            <TextBlock x:Name="Mode" Text="离线体验" Foreground="#47623F" FontSize="11"/>
+          </StackPanel></Border>
+        </StackPanel>
+        <TextBlock x:Name="PageContext" Text="团子工作台  /  日常陪伴" Foreground="#83917F" FontSize="11" Margin="0,7,0,0"/>
+      </DockPanel>
+      <Grid Grid.Row="1">
+        <ScrollViewer x:Name="Life" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+          <StackPanel Margin="0,0,3,3">
+            <TextBlock Text="今天，也一起过吧。" Style="{StaticResource Title}"/>
+            <TextBlock Text="摸摸头、添点水，再一起完成眼前的小事。" Style="{StaticResource Quiet}" Margin="0,0,0,16"/>
+            <Border Background="#ECF0DF" CornerRadius="20" Padding="14" Margin="0,0,0,12">
+              <Grid>
+                <Grid.ColumnDefinitions><ColumnDefinition Width="174"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                <Grid><Ellipse Width="148" Height="148" Fill="#E0E8CC" VerticalAlignment="Center"/><Image x:Name="LifeCat" Width="164" Height="164" Stretch="Uniform" VerticalAlignment="Center"/></Grid>
+                <StackPanel Grid.Column="1" Margin="13,2,3,2">
+                  <DockPanel><Border DockPanel.Dock="Right" Background="#F6F7EC" CornerRadius="9" Padding="9,4"><TextBlock x:Name="LifeAge" FontSize="11" Foreground="#82916B"/></Border><TextBlock x:Name="LifeState" Text="团子 · 元气值班中" FontSize="19" FontWeight="SemiBold" VerticalAlignment="Center"/></DockPanel>
+                  <UniformGrid Columns="2" Margin="0,10,0,9">
+                    <StackPanel Margin="0,0,22,11"><TextBlock x:Name="FullnessValue" FontSize="11" Foreground="#6C7D56"/><ProgressBar x:Name="FullnessBar" Style="{StaticResource Meter}" Foreground="#CBA261" Margin="0,6,0,0"/></StackPanel>
+                    <StackPanel Margin="0,0,0,11"><TextBlock x:Name="WaterValue" FontSize="11" Foreground="#6C7D56"/><ProgressBar x:Name="WaterBar" Style="{StaticResource Meter}" Foreground="#7BA5AD" Margin="0,6,0,0"/></StackPanel>
+                    <StackPanel Margin="0,0,22,0"><TextBlock x:Name="EnergyValue" FontSize="11" Foreground="#6C7D56"/><ProgressBar x:Name="EnergyBar" Style="{StaticResource Meter}" Foreground="#8AA268" Margin="0,6,0,0"/></StackPanel>
+                    <StackPanel><TextBlock x:Name="MoodValue" FontSize="11" Foreground="#6C7D56"/><ProgressBar x:Name="MoodBar" Style="{StaticResource Meter}" Foreground="#CB9B8A" Margin="0,6,0,0"/></StackPanel>
+                  </UniformGrid>
+                  <WrapPanel><Button x:Name="PatCat" Content="♡  摸摸头" Padding="12,7" MinHeight="33"/><Button x:Name="FeedCat" Content="喂小鱼" Padding="12,7" MinHeight="33"/><Button x:Name="WaterCat" Content="添清水" Padding="12,7" MinHeight="33"/><Button x:Name="SleepCat" Content="睡一觉" Padding="12,7" MinHeight="33"/><Button x:Name="PlayCat" Content="追小鱼" Style="{StaticResource SoftButton}" Padding="12,7" MinHeight="33"/></WrapPanel>
+                  <TextBlock x:Name="LifeHint" Text="相处的每一刻，团子都记在心里。" FontSize="11" Foreground="#7E8B6B" TextWrapping="Wrap" Margin="0,3,0,0"/>
+                </StackPanel>
+              </Grid>
+            </Border>
+            <Grid>
+              <Grid.ColumnDefinitions><ColumnDefinition Width="1.25*"/><ColumnDefinition Width="18"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+              <Border Style="{StaticResource Card}">
+                <StackPanel>
+                  <DockPanel><TextBlock x:Name="FocusStats" DockPanel.Dock="Right" FontSize="10" Foreground="#8A977E" VerticalAlignment="Center"/><TextBlock Text="一起专注" Style="{StaticResource SectionTitle}"/></DockPanel>
+                  <TextBlock Text="这一小段时间，留给眼前的一件事。" Style="{StaticResource Caption}" Margin="0,6,0,13"/>
+                  <ComboBox x:Name="FocusTask" ToolTip="选择未完成的会议待办，或自由专注"/>
+                  <Grid Margin="0,14,0,10"><Grid.ColumnDefinitions><ColumnDefinition Width="145"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                    <TextBlock x:Name="FocusClock" Text="25:00" FontSize="44" FontFamily="Consolas" Foreground="#356A4C"/>
+                    <StackPanel Grid.Column="1" VerticalAlignment="Center"><TextBlock x:Name="FocusState" Style="{StaticResource Caption}" Text="从一件小事开始，喵。"/><ProgressBar x:Name="FocusProgress" Style="{StaticResource Meter}" Height="4" Margin="0,9,0,0"/></StackPanel>
+                  </Grid>
+                  <WrapPanel Margin="0,0,0,13"><TextBlock Text="时长" Style="{StaticResource Caption}" VerticalAlignment="Center" Margin="0,0,8,0"/><ComboBox x:Name="FocusLength" SelectedIndex="1" Width="100" Margin="0,0,12,0"><ComboBoxItem Content="15 分钟" Tag="15"/><ComboBoxItem Content="25 分钟" Tag="25"/><ComboBoxItem Content="45 分钟" Tag="45"/></ComboBox><CheckBox x:Name="FocusVoice" Content="结束时提醒" IsChecked="True" FontSize="11" VerticalAlignment="Center" Margin="0,6,0,6"/></WrapPanel>
+                  <WrapPanel Margin="0,0,0,-6"><Button x:Name="StartFocus" Content="开始专注" Style="{StaticResource MainButton}"/><Button x:Name="PauseFocus" Content="暂停" IsEnabled="False"/><Button x:Name="EndFocus" Content="结束本轮" Style="{StaticResource QuietButton}" IsEnabled="False"/></WrapPanel>
+                </StackPanel>
+              </Border>
+              <Border Grid.Column="2" Style="{StaticResource Card}">
+                <StackPanel>
+                  <TextBlock Text="桌角设置" Style="{StaticResource SectionTitle}"/><TextBlock Text="按你喜欢的方式，陪在旁边。" Style="{StaticResource Caption}" Margin="0,6,0,16"/>
+                  <WrapPanel><CheckBox x:Name="PetWander" Content="桌面散步" Margin="0,0,16,10"/><CheckBox x:Name="PetTopmost" Content="总在最前" Margin="0,0,0,10"/></WrapPanel>
+                  <Grid Margin="0,1,0,12"><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions><ComboBox x:Name="PetSize" Margin="0,0,8,0"><ComboBoxItem Content="小小只" Tag="0.8"/><ComboBoxItem Content="标准大小" Tag="1"/><ComboBoxItem Content="大一点" Tag="1.25"/></ComboBox><Button x:Name="PetHome" Grid.Column="1" Content="回到桌角" Margin="0" Padding="11,8"/></Grid>
+                  <Border Height="1" Background="#EBEFE5" Margin="0,2,0,14"/>
+                  <TextBlock Text="相处的小片段" Style="{StaticResource FieldLabel}"/><TextBlock x:Name="LifeJournal" Style="{StaticResource Caption}" LineHeight="22"/><TextBlock x:Name="PlayStats" Style="{StaticResource Caption}" FontSize="10" Margin="0,10,0,0"/>
+                </StackPanel>
+              </Border>
+            </Grid>
+          </StackPanel>
+        </ScrollViewer>
+        <ScrollViewer x:Name="Meeting" Visibility="Collapsed" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+          <StackPanel Margin="0,0,3,3">
+            <TextBlock Text="把讨论变成下一步。" Style="{StaticResource Title}"/><TextBlock Text="提取负责人、行动和截止时间，没说清楚的留待确认。" Style="{StaticResource Quiet}" Margin="0,0,0,20"/>
+            <Border Background="#EBF0DF" CornerRadius="18" Padding="22,19" Margin="0,0,0,18"><Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="132"/></Grid.ColumnDefinitions>
+              <StackPanel VerticalAlignment="Center"><TextBlock Text="散会了，交给团子。" FontSize="22" FontWeight="SemiBold" Margin="0,0,0,8"/><TextBlock Text="粘贴一段逐字稿，或先用样例认识团子的爪法。" Style="{StaticResource Quiet}" Margin="0,0,0,17"/><WrapPanel Margin="0,0,0,-6"><Button x:Name="ToggleTranscript" Content="粘贴逐字稿" Style="{StaticResource MainButton}"/><Button x:Name="Sample" Content="试试样例"/><Button x:Name="Play" Content="▶  听样例" Style="{StaticResource QuietButton}"/></WrapPanel></StackPanel>
+              <Image x:Name="HeroCat" Grid.Column="1" Width="126" Height="136" Stretch="Uniform"/>
+            </Grid></Border>
+            <Border x:Name="TranscriptPanel" Visibility="Collapsed" Style="{StaticResource Card}" Margin="0,0,0,16"><StackPanel><TextBlock Text="转写原文" Style="{StaticResource SectionTitle}" Margin="0,0,0,10"/><TextBox x:Name="Transcript" AcceptsReturn="True" VerticalScrollBarVisibility="Auto" Height="130" MaxLength="60000" VerticalContentAlignment="Top"/><Button x:Name="ParseTranscript" Content="提取待办" Style="{StaticResource MainButton}" HorizontalAlignment="Left" Margin="0,12,0,0"/></StackPanel></Border>
+            <DockPanel Margin="0,0,0,11"><WrapPanel DockPanel.Dock="Right"><Button x:Name="AddTask" Content="＋ 新建待办" Style="{StaticResource SoftButton}" Padding="12,8"/><Button x:Name="ImportAudio" Content="导入录音" Padding="12,8" ToolTip="DeepSeek 模式下请先从腾讯会议获取逐字稿"/><Button x:Name="Export" Content="导出待办" Padding="12,8" Margin="0"/></WrapPanel><StackPanel VerticalAlignment="Center"><TextBlock Text="猫爪待办库" Style="{StaticResource SectionTitle}"/><TextBlock x:Name="TaskCount" Style="{StaticResource Caption}" Text="0 / 0 已完成" Margin="0,4,0,0"/></StackPanel></DockPanel>
+            <WrapPanel Margin="0,0,0,10"><ComboBox x:Name="TaskView" SelectedIndex="0" Width="145" Margin="0,0,18,0"><ComboBoxItem Content="全部待办"/><ComboBoxItem Content="未完成"/><ComboBoxItem Content="已完成"/><ComboBoxItem Content="最近导入的会议"/></ComboBox><CheckBox x:Name="ReminderVoice" Content="待办提醒时朗读" IsChecked="True" VerticalAlignment="Center" FontSize="12"/></WrapPanel>
+            <TextBlock x:Name="TaskLibraryNote" Style="{StaticResource Caption}" Foreground="#A47751" Margin="0,0,0,8"/>
+            <StackPanel x:Name="TaskList"/>
+          </StackPanel>
+        </ScrollViewer>
+        <Grid x:Name="Chat" Visibility="Collapsed">
+          <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition x:Name="MemoryColumn" Width="0"/></Grid.ColumnDefinitions>
+          <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+          <DockPanel Grid.ColumnSpan="2" Margin="0,0,0,18"><Button x:Name="ToggleMemory" DockPanel.Dock="Right" Content="我的记忆" Style="{StaticResource SoftButton}" Margin="14,0,0,0" VerticalAlignment="Top"/><StackPanel><TextBlock Text="今天，想聊点什么？" Style="{StaticResource Title}"/><TextBlock Text="开心的、烦恼的，或者只是想叫一声团子。" Style="{StaticResource Quiet}"/></StackPanel></DockPanel>
+          <ScrollViewer x:Name="ChatScroll" Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"><StackPanel x:Name="Bubbles" Margin="0,0,8,8"/></ScrollViewer>
+          <StackPanel Grid.Row="2" Margin="0,13,0,0">
+            <WrapPanel Margin="0,0,0,4"><Button x:Name="PromptChat" Content="今天加班，好累" Style="{StaticResource SoftButton}" Padding="12,6" MinHeight="31"/><Button x:Name="PromptWork" Content="你能帮我做什么？" Style="{StaticResource SoftButton}" Padding="12,6" MinHeight="31"/></WrapPanel>
+            <Border Style="{StaticResource Card}" Padding="8"><DockPanel><Button x:Name="SendChat" DockPanel.Dock="Right" Content="发送  ↗" Style="{StaticResource MainButton}" Margin="8,0,0,0" Padding="17,10" VerticalAlignment="Bottom"/><TextBox x:Name="ChatInput" MaxLength="3000" AcceptsReturn="True" MinHeight="44" MaxHeight="110" Background="Transparent" BorderThickness="0" Padding="7,9" VerticalScrollBarVisibility="Auto" ToolTip="Enter 发送，Shift + Enter 换行"/></DockPanel></Border>
+            <TextBlock Text="Enter 发送 · Shift + Enter 换行" Style="{StaticResource Caption}" FontSize="10" HorizontalAlignment="Right" Margin="0,6,0,0"/>
+          </StackPanel>
+          <Border x:Name="MemoryPanel" Grid.Column="1" Grid.Row="1" Grid.RowSpan="2" Visibility="Collapsed" Style="{StaticResource Card}" Padding="15" Margin="14,0,0,0">
+            <Grid><Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+              <StackPanel><TextBlock Text="团子的记忆" Style="{StaticResource SectionTitle}"/><TextBlock x:Name="MemoryCount" Style="{StaticResource Caption}" Margin="0,5,0,13"/><TextBlock Text="希望团子怎么称呼你？" Style="{StaticResource FieldLabel}"/><DockPanel><Button x:Name="SaveNickname" DockPanel.Dock="Right" Content="保存" Padding="10,7" Margin="7,0,0,0"/><TextBox x:Name="MemoryNickname" MaxLength="24"/></DockPanel><CheckBox x:Name="ShareMemory" Content="聊天时使用这些记忆" IsChecked="True" FontSize="11" Margin="0,13,0,8"/><TextBlock Text="只记住你主动添加的内容。开启后会随聊天交给当前 AI，可逐条删除。" Style="{StaticResource Caption}" FontSize="10"/><TextBlock x:Name="MemoryNotice" Style="{StaticResource Caption}" Foreground="#AE7453" Margin="0,7,0,10"/></StackPanel>
+              <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Margin="0,0,0,12"><StackPanel x:Name="MemoryFacts"/></ScrollViewer>
+              <StackPanel Grid.Row="2"><TextBox x:Name="MemoryInput" AcceptsReturn="True" Height="65" MaxLength="200" VerticalScrollBarVisibility="Auto" VerticalContentAlignment="Top" ToolTip="写下希望团子记住的习惯或偏好"/><WrapPanel Margin="0,9,0,0"><Button x:Name="AddMemory" Content="记住这件事" Style="{StaticResource MainButton}" Margin="0,0,7,0"/><Button x:Name="CancelMemoryEdit" Content="取消" Visibility="Collapsed" Margin="0"/></WrapPanel></StackPanel>
+            </Grid>
+          </Border>
+        </Grid>
+        <ScrollViewer x:Name="Files" Visibility="Collapsed" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"><StackPanel Margin="0,0,3,3">
+          <TextBlock Text="给文件找个位置。" Style="{StaticResource Title}"/><TextBlock Text="先预览，再整理。当前文件夹按类型归类，同名文件会跳过。" Style="{StaticResource Quiet}" Margin="0,0,0,20"/>
+          <Border Style="{StaticResource Card}" Margin="0,0,0,17"><StackPanel><WrapPanel><Button x:Name="ChooseFolder" Content="选择文件夹" Style="{StaticResource MainButton}"/><Button x:Name="DemoFolder" Content="用练习文件试试"/><Button x:Name="ShowFolder" Content="打开文件夹 ↗" Style="{StaticResource QuietButton}" IsEnabled="False"/></WrapPanel><Border Background="#F4F6F0" CornerRadius="9" Padding="12" Margin="0,8,0,0"><TextBlock x:Name="FolderPath" Text="还没有选择文件夹。" Style="{StaticResource Caption}"/></Border></StackPanel></Border>
+          <Border Style="{StaticResource Card}"><StackPanel><DockPanel Margin="0,0,0,12"><TextBlock x:Name="PlanCount" DockPanel.Dock="Right" Style="{StaticResource Caption}" VerticalAlignment="Center"/><TextBlock Text="整理预览" Style="{StaticResource SectionTitle}"/></DockPanel><ListBox x:Name="PlanList" Height="230" BorderThickness="0" Background="Transparent" ScrollViewer.HorizontalScrollBarVisibility="Disabled"/><Border Height="1" Background="#E9EEE2" Margin="0,12,0,16"/><WrapPanel Margin="0,0,0,-6"><Button x:Name="ApplyMoves" Content="确认整理" Style="{StaticResource MainButton}" IsEnabled="False"/><Button x:Name="Undo" Content="撤销最近一次" IsEnabled="False"/></WrapPanel></StackPanel></Border>
+        </StackPanel></ScrollViewer>
+        <ScrollViewer x:Name="Reply" Visibility="Collapsed" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"><StackPanel Margin="0,0,3,3">
+          <TextBlock Text="回得妥帖一点。" Style="{StaticResource Title}"/><TextBlock Text="把收到的消息交给团子，写好草稿后检查、修改，再复制发送。" Style="{StaticResource Quiet}" Margin="0,0,0,20"/>
+          <Grid Margin="0,0,0,17"><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="18"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+            <Border Style="{StaticResource Card}"><StackPanel><TextBlock Text="收到的消息" Style="{StaticResource SectionTitle}" Margin="0,0,0,13"/><TextBox x:Name="Incoming" AcceptsReturn="True" VerticalScrollBarVisibility="Auto" Height="146" MaxLength="6000" VerticalContentAlignment="Top"/><TextBlock Text="回复语气" Style="{StaticResource FieldLabel}" Margin="0,15,0,7"/><ComboBox x:Name="Tone" Width="120" HorizontalAlignment="Left" SelectedIndex="0" Margin="0,0,0,15"><ComboBoxItem Content="简洁"/><ComboBoxItem Content="轻松"/></ComboBox><Button x:Name="Draft" Content="帮我写草稿" Style="{StaticResource MainButton}" HorizontalAlignment="Left" Margin="0"/></StackPanel></Border>
+            <Border Grid.Column="2" Style="{StaticResource Card}"><StackPanel><DockPanel Margin="0,0,0,13"><TextBlock DockPanel.Dock="Right" Text="可以继续修改" Style="{StaticResource Caption}"/><TextBlock Text="团子的草稿" Style="{StaticResource SectionTitle}"/></DockPanel><TextBox x:Name="Outgoing" AcceptsReturn="True" VerticalScrollBarVisibility="Auto" Height="210" VerticalContentAlignment="Top"/><WrapPanel Margin="0,16,0,-6"><Button x:Name="CopyReply" Content="复制草稿" Style="{StaticResource SoftButton}"/><Button x:Name="SendDemo" Content="发到演练箱" Style="{StaticResource QuietButton}"/></WrapPanel></StackPanel></Border>
+          </Grid>
+          <Border Style="{StaticResource Card}" Padding="16"><Expander Header="试试演练收件箱" Foreground="#687D65"><StackPanel Margin="0,14,0,0"><CheckBox x:Name="AutoReplyCheck" Content="自动回复「资料已发」样例" Margin="0,0,0,9"/><TextBlock Text="自动回执只在演练箱生效。真实聊天消息由你检查草稿后发送。" Style="{StaticResource Caption}" Margin="0,0,0,12"/><WrapPanel><Button x:Name="DemoMessage" Content="模拟收到资料"/><Button x:Name="DemoRisk" Content="模拟被问发版时间"/></WrapPanel><TextBlock x:Name="ReplyLog" Style="{StaticResource Caption}" Text="演练箱暂时没有已发消息。" Margin="0,7,0,0"/></StackPanel></Expander></Border>
+        </StackPanel></ScrollViewer>
+        <ScrollViewer x:Name="Voice" Visibility="Collapsed" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"><StackPanel Margin="0,0,3,3">
+          <TextBlock Text="来信了，我念给你。" Style="{StaticResource Title}"/><TextBlock Text="微信、QQ 弹出新通知时，团子会在本机念出消息。回到桌角也会继续陪你听。" Style="{StaticResource Quiet}" Margin="0,0,0,20"/>
+          <Border Style="{StaticResource Card}"><StackPanel>
+            <DockPanel Margin="0,0,0,18"><Border DockPanel.Dock="Right" Background="#EFF4E5" CornerRadius="9" Padding="10,5"><TextBlock x:Name="VoiceState" Text="播报已暂停" Foreground="#58734C" FontSize="12"/></Border><TextBlock Text="来信播报" Style="{StaticResource SectionTitle}" VerticalAlignment="Center"/></DockPanel>
+            <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><StackPanel><TextBlock Text="接收哪些来信" Style="{StaticResource FieldLabel}"/><WrapPanel Margin="0,3,0,20"><CheckBox x:Name="VoiceWeChat" Content="微信" IsChecked="True" Margin="0,0,20,0"/><CheckBox x:Name="VoiceQQ" Content="QQ" IsChecked="True"/></WrapPanel><CheckBox x:Name="VoiceBody" Content="朗读通知正文" IsChecked="True"/></StackPanel><StackPanel Grid.Column="1" Margin="18,0,0,0"><TextBlock Text="团子的声音" Style="{StaticResource FieldLabel}"/><ComboBox x:Name="VoiceStyle" SelectedIndex="0" MaxWidth="230" HorizontalAlignment="Stretch" ToolTip="Windows 本机声线调校"><ComboBoxItem Content="元气团子"/><ComboBoxItem Content="清晰原声"/></ComboBox><TextBlock Text="语音在本机合成，消息不会存成聊天历史。" Style="{StaticResource Caption}" Margin="0,9,0,0"/></StackPanel></Grid>
+            <Border Height="1" Background="#E9EEE2" Margin="0,20,0,18"/><WrapPanel><Button x:Name="StartVoice" Content="开始播报" Style="{StaticResource MainButton}"/><Button x:Name="PauseVoice" Content="暂停播报"/><Button x:Name="TestVoice" Content="试听一条来信" Style="{StaticResource QuietButton}"/></WrapPanel><TextBlock x:Name="VoiceLast" Style="{StaticResource Caption}" Text="尚未播报新通知。" Margin="0,9,0,0"/>
+          </StackPanel></Border>
+          <Border Background="#EAF0DF" CornerRadius="14" Padding="20" Margin="0,17,0,14"><StackPanel><TextBlock Text="你会听到这样的提醒" Style="{StaticResource Caption}" Margin="0,0,0,8"/><TextBlock Text="“叮，张三在微信上给你发了消息，问你：今天吃饭了没有？”" Foreground="#516A46" FontSize="16" TextWrapping="Wrap" LineHeight="27"/></StackPanel></Border>
+          <TextBlock Text="请在微信、QQ 和 Windows 中开启桌面通知及消息预览。被静音、隐藏正文或没有弹出系统通知的消息，团子无法读到。" Style="{StaticResource Caption}"/>
+        </StackPanel></ScrollViewer>
+        <ScrollViewer x:Name="Minutes" Visibility="Collapsed" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"><StackPanel Margin="0,0,3,3">
+          <TextBlock Text="散会，替你收好重点。" Style="{StaticResource Title}"/><TextBlock Text="读完整份逐字稿，整理议题、决定、待办和待确认的问题。" Style="{StaticResource Quiet}" Margin="0,0,0,20"/>
+          <Border Style="{StaticResource Card}" Margin="0,0,0,17"><StackPanel>
+            <WrapPanel Margin="0,0,0,9"><Button x:Name="ImportMinutes" Content="导入完整逐字稿" Style="{StaticResource MainButton}"/><Button x:Name="OpenInbox" Content="会议收件箱 ↗"/><Button x:Name="OpenMinutes" Content="纪要档案 ↗" Style="{StaticResource QuietButton}"/></WrapPanel>
+            <Grid Margin="0,0,0,12"><Grid.ColumnDefinitions><ColumnDefinition Width="210"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><StackPanel><TextBlock Text="整理方式" Style="{StaticResource FieldLabel}"/><ComboBox x:Name="MinutesProvider" SelectedIndex="0"><ComboBoxItem Content="本机 Ollama"/><ComboBoxItem Content="OpenAI API"/><ComboBoxItem Content="腾讯原生纪要"/><ComboBoxItem Content="DeepSeek"/></ComboBox></StackPanel><StackPanel Grid.Column="1" Margin="16,0,0,0"><StackPanel.Style><Style TargetType="StackPanel"><Setter Property="Visibility" Value="Collapsed"/><Style.Triggers><DataTrigger Binding="{Binding SelectedIndex,ElementName=MinutesProvider}" Value="0"><Setter Property="Visibility" Value="Visible"/></DataTrigger></Style.Triggers></Style></StackPanel.Style><TextBlock Text="已安装的本机模型" Style="{StaticResource FieldLabel}"/><TextBox x:Name="OllamaModel" Text="qwen3.5:2b" MaxLength="100" ToolTip="填写 ollama list 中的模型名"/></StackPanel></Grid>
+            <TextBlock><TextBlock.Style><Style TargetType="TextBlock" BasedOn="{StaticResource Caption}"><Setter Property="Text" Value="整份逐字稿会交给所选的在线服务整理，可能产生 API 费用。"/><Style.Triggers><DataTrigger Binding="{Binding SelectedIndex,ElementName=MinutesProvider}" Value="0"><Setter Property="Text" Value="使用已安装的 Ollama 模型在本机整理，正文不出这台电脑。"/></DataTrigger><DataTrigger Binding="{Binding SelectedIndex,ElementName=MinutesProvider}" Value="2"><Setter Property="Text" Value="直接读取腾讯会议生成的智能纪要，需该会议已开启云录制并生成纪要。"/></DataTrigger></Style.Triggers></Style></TextBlock.Style></TextBlock>
+            <Border Height="1" Background="#E9EEE2" Margin="0,17,0,15"/><Expander Header="自动整理" IsExpanded="True" Foreground="#526B4C"><StackPanel Margin="0,13,0,0"><WrapPanel><CheckBox x:Name="WatchCloud" Content="自动归档腾讯会议云录制" Margin="0,0,22,11"/><CheckBox x:Name="WatchMinutes" Content="自动整理收件箱的新逐字稿" Margin="0,0,0,11"/></WrapPanel><WrapPanel><Button x:Name="AuthorizeMeeting" Content="授权腾讯会议" Padding="12,7" MinHeight="33"/><Button x:Name="CancelMinutes" Content="停止生成" IsEnabled="False" Style="{StaticResource QuietButton}" Padding="12,7" MinHeight="33"/></WrapPanel></StackPanel></Expander>
+            <CheckBox x:Name="MinutesToTasks" Content="纪要完成后，将待办加入待办库" IsChecked="True" Margin="0,10,0,0"/><TextBlock Text="使用当前所选的整理方式；腾讯原生纪要直接取回腾讯待办，不另发给其他模型。提醒时间需在待办里确认。" Style="{StaticResource Caption}" FontSize="10" Margin="0,7,0,0"/>
+            <Border Background="#F2F5EC" CornerRadius="9" Padding="12,9" Margin="0,9,0,0"><TextBlock x:Name="MinutesState" Style="{StaticResource Caption}" Text="未启用自动整理。"/></Border>
+          </StackPanel></Border>
+          <Border Style="{StaticResource Card}"><StackPanel><DockPanel Margin="0,0,0,13"><Button x:Name="CopyMinutes" DockPanel.Dock="Right" Content="复制全文" Margin="0" Padding="12,6" MinHeight="31" IsEnabled="False"/><TextBlock Text="最近的纪要" Style="{StaticResource SectionTitle}" VerticalAlignment="Center"/></DockPanel><TextBox x:Name="MinutesResult" IsReadOnly="True" AcceptsReturn="True" Height="220" VerticalScrollBarVisibility="Auto" VerticalContentAlignment="Top" Text="生成后，完整纪要会显示在这里。" FontSize="12"/></StackPanel></Border>
+        </StackPanel></ScrollViewer>
+        <ScrollViewer x:Name="Settings" Visibility="Collapsed" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"><StackPanel Margin="0,0,3,3">
+          <TextBlock Text="给团子一点聪明。" Style="{StaticResource Title}"/><TextBlock Text="连上 AI，自由聊天、写回复草稿，也能整理会议文字。" Style="{StaticResource Quiet}" Margin="0,0,0,20"/>
+          <Border Style="{StaticResource Card}"><StackPanel>
+            <DockPanel Margin="0,0,0,17"><TextBlock DockPanel.Dock="Right" Text="AI 与连接" Style="{StaticResource Caption}"/><TextBlock Text="我的 AI 服务" Style="{StaticResource SectionTitle}"/></DockPanel>
+            <Grid Margin="0,0,0,18"><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="20"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><StackPanel><TextBlock Text="选择服务" Style="{StaticResource FieldLabel}"/><ComboBox x:Name="ApiProvider" SelectedIndex="0"><ComboBoxItem Content="DeepSeek · 聊天与文字整理" Tag="deepseek"/><ComboBoxItem Content="OpenAI · 可转写录音" Tag="openai"/></ComboBox></StackPanel><StackPanel Grid.Column="2"><TextBlock Text="聊天与文字模型" Style="{StaticResource FieldLabel}"/><TextBox x:Name="ChatModel" Text="deepseek-flash" MaxLength="120"/></StackPanel></Grid>
+            <TextBlock x:Name="ApiKeyLabel" Text="DeepSeek API 密钥" Style="{StaticResource FieldLabel}"/><PasswordBox x:Name="ApiKey" MaxLength="600"/><TextBlock x:Name="ApiKeySaved" Text="尚未保存密钥。" Style="{StaticResource Caption}" Margin="0,7,0,12"/>
+            <CheckBox x:Name="RememberApi" Content="为当前 Windows 用户加密保存，下次自动连接" IsChecked="True" Margin="0,0,0,18"/>
+            <StackPanel x:Name="AudioSettings" Visibility="Collapsed" Margin="0,0,0,17"><TextBlock Text="语音转写模型" Style="{StaticResource FieldLabel}"/><TextBox x:Name="AudioModel" Text="gpt-transcribe" MaxLength="120"/></StackPanel>
+            <WrapPanel Margin="0,0,0,9"><Button x:Name="EnableApi" Content="连接并启用" Style="{StaticResource MainButton}"/><Button x:Name="TestApi" Content="测试连接"/><Button x:Name="DisableApi" Content="切回离线体验" Style="{StaticResource QuietButton}"/><Button x:Name="ForgetApi" Content="忘记密钥" Style="{StaticResource QuietButton}" Foreground="#A27760"/></WrapPanel>
+            <Border Background="#EEF3E5" CornerRadius="10" Padding="13,11"><TextBlock x:Name="ApiConnection" Text="尚未连接 AI。" TextWrapping="Wrap" LineHeight="21" Foreground="#587148" FontSize="12"/></Border>
+          </StackPanel></Border>
+          <Border Background="#EDF0E5" CornerRadius="14" Padding="18,15" Margin="0,17,0,0"><StackPanel><TextBlock Text="哪些内容会交给 AI？" FontWeight="SemiBold" FontSize="12" Margin="0,0,0,7"/><TextBlock x:Name="ApiPrivacy" Text="DeepSeek 处理你提交的聊天、消息和逐字稿文字；录音请先在腾讯会议获取转写。调用可能产生 API 费用。整理文件在本机进行。" Style="{StaticResource Caption}"/></StackPanel></Border>
+        </StackPanel></ScrollViewer>
+      </Grid>
+      <Border Grid.Row="2" Background="#FFFFFF" BorderBrush="#E5EADF" BorderThickness="1" CornerRadius="11" Margin="0,16,0,0">
+        <Grid><ProgressBar x:Name="BusyBar" IsIndeterminate="True" Visibility="Collapsed" Height="2" VerticalAlignment="Top" BorderThickness="0" Foreground="#8DAF70"/>
+          <DockPanel Margin="13,10"><TextBlock DockPanel.Dock="Left" Text="&#xE8F2;" FontFamily="Segoe MDL2 Assets" Foreground="#8CA178" FontSize="13" Margin="0,2,10,0"/><TextBlock x:Name="Status" Text="团子：先从眼前的一件小事开始。" Style="{StaticResource Caption}"/></DockPanel>
+        </Grid>
+      </Border>
+    </Grid>
+  </Grid>
+</Window>
